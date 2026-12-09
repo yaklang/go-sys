@@ -87,6 +87,14 @@ func TestARM64minimalFeatures(t *testing.T) {
 	}
 }
 
+func TestLOONG64Initialized(t *testing.T) {
+	if runtime.GOARCH == "loong64" {
+		if !cpu.Initialized {
+			t.Fatal("Initialized expected true, got false")
+		}
+	}
+}
+
 func TestMIPS64Initialized(t *testing.T) {
 	if runtime.GOARCH == "mips64" || runtime.GOARCH == "mips64le" {
 		if !cpu.Initialized {
@@ -100,6 +108,12 @@ func TestRISCV64Initialized(t *testing.T) {
 		if !cpu.Initialized {
 			t.Fatal("Initialized expected true, got false")
 		}
+	}
+}
+
+func TestRISCV64VectorLength(t *testing.T) {
+	if runtime.GOARCH == "riscv64" && cpu.RISCV64.HasV && cpu.RISCV64.VLENB == 0 {
+		t.Fatal("VLENB should be non-zero when HasV is true")
 	}
 }
 
